@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "compatiq-docintel-service"
+version = "0.1.0"
+description = "FastAPI backend for CompatIQ document intelligence rule candidate extraction."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.8.0",
+    "pydantic-settings>=2.4.0",
+    "sqlalchemy>=2.0.0",
+    "psycopg[binary]>=3.2.0",
+    "python-dotenv>=1.0.0",
+    "httpx>=0.27.0",
+    "python-multipart>=0.0.20",
+    "PyMuPDF>=1.23.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+streamlit = [
+    "pandas>=2.2.0",
+    "streamlit>=1.40.0",
+]
+kb-kg = [
+    # Knowledge Base (Qdrant vector search) and Knowledge Graph (Neo4j) dependencies
+    # Install with: pip install -e ".[kb-kg]"
+    "neo4j>=5.0.0",
+    "qdrant-client>=1.9.0",
+    "sentence-transformers>=3.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
